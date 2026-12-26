@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linear Regression Test</title>
+<meta name="claude:search" content="A student test on simple and multiple linear regression with 100 multiple-choice questions and 5 Python programming tasks. Students answer, submit and see their score.">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#17233a;--line:#cfd8e8;--acc:#2447b5;--ok:#d5f0dc;--no:#fbdada;box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1624;--card:#182236;--ink:#e8eefb;--line:#324262;--acc:#8fabff;--ok:#1c4a30;--no:#56242b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1624;--card:#182236;--ink:#e8eefb;--line:#324262;--acc:#8fabff;--ok:#1c4a30;--no:#56242b;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:52rem;margin:auto;padding:1rem}
+h1,h2{color:var(--acc);line-height:1.25}
+.q,.p{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;margin:.7rem 0}
+.q p{margin:0 0 .3rem;font-weight:600}
+label{display:block;padding:.2rem .4rem;border-radius:4px;cursor:pointer}
+.ok{background:var(--ok)}.no{background:var(--no)}
+pre{overflow-x:auto;background:var(--bg);padding:.7rem;border-radius:6px}
+input[type=text],button{font:inherit;padding:.5rem .9rem;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--acc);color:var(--bg);cursor:pointer}
+#bar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:.7rem 1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+</style></head><body><main>
+<h1>Linear Regression Test</h1>
+<p>100 MCQs (1 mark each) and 5 programs. Choose one option per question, then press Submit test.</p>
+<p><input type="text" id="name" placeholder="Student name"></p>
+<div id="quiz"></div>
+<h2>Programming questions</h2>
+<p>Solve in Google Colab and submit your notebook.</p>
+<div class="p"><b>1. Study hours and marks (simple)</b><pre>hours = [1,2,3,4,5,6,7,8]
+marks = [35,40,50,55,62,70,74,85]</pre>Train LinearRegression, print the slope and intercept, predict marks for 9 hours and plot the points with the regression line.</div>
+<div class="p"><b>2. Slope from the formula (no sklearn)</b><pre>x = [2,4,6,8,10]
+y = [20,30,45,50,65]</pre>Calculate b1 = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)² and b0 = ȳ − b1·x̄. Predict y for x = 12.</div>
+<div class="p"><b>3. Experience and salary</b><pre>exp    = [1,2,3,4,5,6,7,8,9,10]
+salary = [25,30,36,40,47,52,55,63,68,72]  # thousands</pre>Use an 80:20 train-test split. Print MAE, MSE, RMSE and R² on test data.</div>
+<div class="p"><b>4. House price (multiple)</b><pre>area  = [600,800,1000,1200,1500,1800,2000,2400]
+rooms = [1,2,2,3,3,4,4,5]
+age   = [15,10,12,8,5,6,2,1]
+price = [30,42,50,63,78,92,105,128]  # lakh</pre>Make a DataFrame, train the model, print each coefficient and predict a 1400 sq ft, 3 room, 7 year old house.</div>
+<div class="p"><b>5. Car price with a categorical column</b><pre>km    = [20,35,50,15,70,40,60,25]  # thousands
+years = [2,3,5,1,7,4,6,2]
+fuel  = ['Petrol','Diesel','Petrol','Diesel','Petrol','Diesel','Diesel','Petrol']
+price = [6.5,6.8,4.2,8.9,2.8,5.9,4.5,6.2]  # lakh</pre>One-hot encode fuel with drop_first=True, check the correlation between km and years, train the model and print R² and adjusted R².</div>
+</main>
+<div id="bar"><button id="go">Submit test</button><span id="out" role="status"></span></div>
+<script>
+// question|correct|wrong|wrong|wrong
+const S=`Linear regression is which type of learning?|Supervised|Unsupervised|Reinforcement|Clustering
+Regression is used to predict a|Continuous value|Category label|Cluster id|Association rule
+Simple linear regression has how many independent variables?|One|Two|Three or more|None
+Equation of simple linear regression is|y = b0 + b1x|y = b0·x²|y = 1/(1+e^-x)|y = b0 / x
+In y = b0 + b1x, b0 is the|Intercept|Slope|Error|Target
+In y = b0 + b1x, b1 is the|Slope|Intercept|Residual|Mean
+The dependent variable is also called|Target|Feature|Predictor|Coefficient
+The independent variable is also called|Feature|Label|Response|Residual
+A residual is|Actual − predicted|Actual × predicted|Mean − median|Slope − intercept
+Ordinary least squares minimizes|Sum of squared residuals|Sum of raw residuals|Number of features|Value of the slope
+If b1 is positive, then as x increases y|Increases|Decreases|Stays constant|Becomes zero
+If b1 = 0, the regression line is|Horizontal|Vertical|At 45 degrees|Curved
+For y = 10 + 5x, the prediction at x = 4 is|30|19|60|45
+For y = 50 − 2x, when x rises by 1, y|Falls by 2|Rises by 2|Falls by 50|Rises by 48
+If actual = 80 and predicted = 74, the residual is|6|−6|154|74
+The best fit line always passes through|(mean x, mean y)|(0, 0)|(max x, max y)|(median x, 0)
+The OLS slope equals|cov(x,y) / var(x)|var(x) / cov(x,y)|cov(x,y) × var(y)|mean y / mean x
+If mean x = 4, mean y = 20 and b1 = 3, then b0 is|8|32|12|17
+The pattern suited to linear regression is a|Straight-line trend|U-shaped curve|Random cloud|Circle
+The best plot to see the relation between x and y is a|Scatter plot|Pie chart|Histogram|Count plot
+The range of Pearson correlation r is|−1 to 1|0 to 1|0 to 100|−∞ to ∞
+r = −0.95 indicates a|Strong negative relation|Weak negative relation|Strong positive relation|No relation
+In simple linear regression, R² equals|r²|√r|2r|1 − r
+R² = 0.80 means the model explains|80% of variation in y|80% of rows exactly|80% of the features|Error of 80 units
+R² = 1 means|Perfect fit on that data|No fit at all|Slope equals 1|Intercept equals 1
+A model that always predicts mean y has R² of|0|1|0.5|−1
+MAE is the mean of|Absolute errors|Squared errors|Raw errors|Actual values
+MSE is the mean of|Squared errors|Absolute errors|Percentage errors|Predicted values
+RMSE is|Square root of MSE|Square of MSE|Half of MAE|Log of MSE
+The metric with the same unit as y is|RMSE|MSE|R²|Variance
+The metric that penalizes large errors most is|MSE|MAE|Median error|Mean raw error
+For errors 2, −2, 4, the MAE is about|2.67|1.33|8|4
+For errors 1, −3, the MSE is|5|2|10|1
+If MSE = 49, RMSE is|7|49|24.5|2401
+A lower RMSE means|Better predictions|Worse predictions|More features|Higher bias always
+The sklearn class for linear regression is|LinearRegression|LogisticRegression|LinearClassifier|RegressionLine
+The method that trains the model is|fit()|predict()|score()|transform()
+The method that gives predictions is|predict()|fit()|train()|split()
+The slope in sklearn is stored in|coef_|intercept_|slope|weights()
+The intercept in sklearn is stored in|intercept_|coef_|bias()|const
+model.score(X, y) for regression returns|R²|Accuracy|RMSE|MAE
+X passed to sklearn fit() should be|2-D|A scalar|A string|A 1-D set
+train_test_split is used to|Test on unseen data|Remove outliers|Scale features|Fill missing values
+test_size=0.2 means the test set is|20% of rows|2 rows|80% of rows|20 rows
+random_state is used for|Reproducible split|Higher accuracy|Faster training|Removing noise
+Good training but poor test performance means|Overfitting|Underfitting|Perfect model|Scaling
+Poor performance on both train and test means|Underfitting|Overfitting|Leakage|Good fit
+A single extreme outlier in linear regression can|Shift the line a lot|Never change the line|Only change R² names|Remove the intercept
+Predicting far outside the training range is|Extrapolation|Interpolation|Imputation|Encoding
+A good residual plot shows|Random scatter around 0|A clear curve|A funnel shape|A rising line`;
+const M=`Multiple linear regression uses|Two or more features|Exactly one feature|Two or more targets|No features
+Its equation is|y = b0 + b1x1 + … + bnxn|y = b0 + b1x|y = b0·x1·x2|y = e^(b0+x)
+With 2 features, the fitted model is a|Plane|Point|Circle|Single curve
+With 5 features, the number of coefficients excluding intercept is|5|4|6|1
+b1 in multiple regression is the change in y per unit x1|Holding other features fixed|Changing all features equally|Ignoring the intercept term|Only when x1 is the largest
+For y = 5 + 2x1 + 3x2, at x1 = 4 and x2 = 1 y is|16|10|19|14
+For y = 100 − 4x1 + 6x2, raising x2 by 2 changes y by|+12|+6|−8|+2
+Multicollinearity means|Features highly correlated|Target has many classes|Errors are all zero|Rows are duplicated
+Multicollinearity mainly makes coefficients|Unstable|Always zero|Always positive|Exactly equal
+The measure used to detect multicollinearity is|VIF|MAE|AUC|F1 score
+A common sign of high multicollinearity is VIF above|10|0.1|1|0.5
+VIF is calculated as|1 / (1 − R²j)|1 − R²j|R²j / n|√R²j
+A VIF of 1 means the feature is|Uncorrelated with others|Perfectly correlated|The target|Useless
+A simple fix for two near-duplicate features is|Drop one of them|Add a third copy|Shuffle the rows|Change random_state
+Adding a feature to OLS makes training R²|Never decrease|Always decrease|Become zero|Stay exactly 1
+Adjusted R² penalizes|Useless extra features|Large datasets|Positive slopes|Small errors
+Adjusted R² formula is|1 − (1−R²)(n−1)/(n−p−1)|1 − R²(p/n)|R² × n/p|(1−R²)/(n−p)
+In adjusted R², p is the number of|Predictors|Rows|Predictions|Partitions
+If a useless feature is added, adjusted R² usually|Decreases|Sharply increases|Becomes 1|Equals MSE
+A categorical feature must first be|Encoded as numbers|Plotted as a pie|Deleted always|Converted to the target
+For nominal data such as city, prefer|One-hot encoding|Random numbers|Alphabetical ranks|Standard scaling
+The dummy variable trap causes|Perfect multicollinearity|Missing target values|Higher test size|Outlier removal
+For 4 categories with drop_first=True, dummy columns are|3|4|5|1
+The pandas function for one-hot encoding is|get_dummies()|get_encoded()|to_onehot()|make_dummy()
+Ordinal data such as Low, Medium, High suits|Ordinal encoding|Dropping the column|Target deletion|Random encoding
+Linearity assumption means y is linear in the|Coefficients and features|Row numbers|Residuals only|Test size
+Homoscedasticity means residuals have|Constant variance|Zero rows|Rising variance|Equal signs
+A funnel-shaped residual plot indicates|Heteroscedasticity|Multicollinearity|Perfect fit|Encoding error
+Independence of errors is checked using|Durbin-Watson test|Elbow method|Gini index|Silhouette score
+Normality of residuals can be checked with a|Q-Q plot|Pie chart|Dendrogram|Confusion matrix
+The F-test in regression checks|Overall model significance|Each row for outliers|Only the intercept|The split ratio
+The t-test on a coefficient checks whether it is|Significantly non-zero|Larger than n|An integer|Equal to R²
+A p-value below 0.05 for a feature suggests it is|Statistically significant|Surely the cause of y|Always redundant|Not numeric
+The null hypothesis for a coefficient is|β = 0|β = 1|β > 0|β = R²
+Backward elimination starts with|All features|No features|One random feature|Only the target
+Forward selection starts with|No features|All features|The worst feature|Test data
+Feature scaling in plain OLS|Does not change predictions|Is compulsory to fit|Doubles R²|Removes outliers
+To compare coefficient sizes fairly, you should|Standardize the features|Drop the intercept|Sort the rows|Increase test_size
+Standardization gives a feature|Mean 0 and std 1|Min 0 and max 100|Mean 1 and std 0|Only integers
+The scaler should be fitted on|Training data only|Test data only|All data together|Predictions
+Using test data information while training is|Data leakage|Regularization|Encoding|Cross checking
+In matrix form, the OLS solution is|(XᵀX)⁻¹Xᵀy|XᵀX y|X⁻¹ yᵀ|(yᵀy)⁻¹X
+An iterative method to find coefficients is|Gradient descent|Apriori|K-means|PCA
+The cost function commonly used is|Mean squared error|Entropy|Gini impurity|Support
+Too high a learning rate may cause|Divergence|Perfect accuracy|Fewer features|Less memory use
+5-fold cross-validation trains the model|5 times|1 time|25 times|4 times
+Ridge regression adds which penalty?|Sum of squared coefficients|Sum of absolute errors|Number of rows|Count of classes
+Which can make coefficients exactly zero?|Lasso|Ridge|Plain OLS|Standard scaling
+For multiple regression, the input X must have|Rows and feature columns|Only the target column|A text value per row|Exactly one number
+For 3 features, model.coef_ contains|3 values|1 value|4 values|2 values`;
+const Q=(S+'\n'+M).split('\n').map(l=>l.split('|'));
+const K=Q.map((_,i)=>(i*i*5+i*3+1)%7%4);
+quiz.innerHTML=Q.map((q,i)=>{const o=q.slice(2);o.splice(K[i],0,q[1]);
+return (i==0?'<h2>Part A: Simple linear regression</h2>':i==S.split('\n').length?'<h2>Part B: Multiple linear regression</h2>':'')+`<div class="q"><p>${i+1}. ${q[0]}</p>${o.map((t,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${t.replace(/</g,'&lt;')}</label>`).join('')}</div>`}).join('');
+let armed=false,done=false;
+go.onclick=()=>{if(done)return;const n=Q.length,a=document.querySelectorAll('input:checked').length;
+if(a<n&&!armed){armed=true;out.textContent=`${n-a} unanswered. Press Submit test again to finish.`;return}
+done=true;let s=0;Q.forEach((q,i)=>{const r=[...document.getElementsByName('q'+i)];
+r.forEach((e,j)=>{if(j==K[i])e.parentNode.className='ok';else if(e.checked)e.parentNode.className='no';e.disabled=true});if(r[K[i]].checked)s++});
+out.textContent=`${document.getElementById('name').value||'Student'}: ${s} / ${n} (${Math.round(s/n*100)}%)`;go.disabled=true};
+onbeforeunload=e=>{if(!done&&document.querySelector('input:checked'))e.preventDefault()};
+</script></body></html>
